@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("sth.theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.classList.remove("light", "dark");
+            document.documentElement.classList.add(t);
+            document.documentElement.dataset.theme = t;
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Security Transformation Hub — Application Directory</title>
+    <meta name="description" content="Internal security application directory, metrics and access management. Authenticated via Okta OIDC through oauth2-proxy." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
